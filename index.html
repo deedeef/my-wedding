@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Mark &amp; Divine-Favour</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,9 +177,9 @@ html{ scroll-padding-top:90px; }
 .hero-title p{ font-style:italic; opacity:.9; }
 .scroll-cue{
   position:absolute; left:50%; bottom:1.4rem; transform:translateX(-50%); z-index:2;
-  display:flex; flex-direction:column; align-items:center; gap:.45rem;
-  padding:.7rem 1.5rem .6rem; border-radius:40px;
-  color:#fff; text-decoration:none; font:600 .95rem var(--serif); letter-spacing:.3em; text-transform:uppercase;
+  display:flex; flex-direction:column; align-items:center; gap:.3rem;
+  padding:.45rem 1.1rem .4rem; border-radius:40px;
+  color:#fff; text-decoration:none; font:600 .85rem var(--serif); letter-spacing:.25em; text-indent:.25em; text-transform:uppercase;
   background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.75); backdrop-filter:blur(4px);
   opacity:0; pointer-events:none; transition:opacity 1.2s ease;
 }
@@ -229,6 +230,7 @@ section.block h3::after{ transform:scaleX(-1); }
 
 /* Info panels and FAQs */
 .panel{ border:1px solid rgba(194,163,107,.6); background:var(--card); padding:1.2rem; margin-top:1rem; }
+.map{ display:block; width:100%; height:220px; border:0; margin-top:.8rem; }
 .note-small{ margin-top:1rem; font-style:italic; opacity:.85; }
 .faq details{ border-top:1px solid rgba(184,151,90,.4); padding:1rem 0; text-align:left; }
 .faq details:last-of-type{ border-bottom:1px solid rgba(184,151,90,.4); }
@@ -251,7 +253,7 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
   50% { transform:translate3d(var(--dx),50vh,0) rotate(180deg); }
   100%{ transform:translate3d(calc(var(--dx) * -.5),110vh,0) rotate(360deg); }
 }
-
+.petal.gone{ opacity:0; transition:opacity 1s; }
 /* Music button */
 .sound-btn{
   position:fixed; right:1rem; bottom:1rem; z-index:30; padding:.5rem 1rem;
@@ -301,11 +303,10 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
     <li><a href="#story">Our Story</a></li>
     <li><a href="#details">Events</a></li>
     <li><a href="#dresscode">Dress Code</a></li>
-    <li><a href="#stay">Stay</a></li>
+    <li id="navStay"><a href="#stay">Stay</a></li>
     <li><a href="#gifts">Gifts</a></li>
     <li><a href="#faq">FAQs</a></li>
-    <li><a href="#details">RSVP</a></li>
-  </ul>
+<li><a href="#rsvp-section">RSVP</a></li>  </ul>
 </nav>
   <header class="hero">
     <video class="hero-video hero-video-bg" id="heroVideoBg" muted playsinline preload="auto" aria-hidden="true">
@@ -349,23 +350,20 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
   <section class="block" id="details">
     <h3>Our Events</h3><div class="rule"></div>
     <div id="events"></div>
-    <a class="btn" id="rsvp" href="#" target="_blank" rel="noopener">RSVP</a>
-  </section>
+<a class="btn" id="rsvp" href="#">RSVP</a>  </section>
 
   <section class="block" id="dresscode">
     <h3>Dress Code</h3><div class="rule"></div>
     <p>Our celebration is a colourful Nigerian one, so we'd love you to wear our <em>aso ebi</em>. This is the matching fabric chosen for each group. Everyone then wears the colour that goes with their group.</p>
-    <div class="panel"><strong>Family</strong><br>COLOUR / DESCRIPTION</div>
-    <div class="panel"><strong>Friends</strong><br>COLOUR / DESCRIPTION</div>
-    <p class="note-small">To order your fabric, contact NAME on PHONE/WHATSAPP by DATE.</p>
+    <div class="panel"><strong>Bridal Party</strong><br>Burnt Orange & Silver</div>
+    <div class="panel"><strong>Friends</strong><br>Lilac & Silver</div>
   </section>
 
   <section class="block" id="stay">
-    <h3>Where to Stay</h3><div class="rule"></div>
-    <p>We've put together a few places to stay in Benin City.</p>
-    <div class="panel"><strong>HOTEL NAME</strong><br>Address<br>Price range · Phone · Link</div>
-    <div class="panel"><strong>HOTEL NAME</strong><br>Address<br>Price range · Phone · Link</div>
-  </section>
+  <h3>Where you're staying</h3><div class="rule"></div>
+  <p>We've arranged a place for you to stay in Benin City.</p>
+  <div id="hotels"></div>
+</section>
 
   <section class="block" id="gifts">
     <h3>Gifts</h3><div class="rule"></div>
@@ -375,14 +373,19 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
 
   <section class="block faq" id="faq">
     <h3>FAQs</h3><div class="rule"></div>
-    <details><summary>What time should I arrive?</summary><p>Please arrive 10 minutes before the start time listed for each event.</p></details>
-    <details><summary>Can I bring a guest or children?</summary><p>Your invitation lists who it is for. If you aren't sure, please ask us.</p></details>
-    <details><summary>How do I get my aso ebi?</summary><p>Contact NAME on PHONE by DATE to order your fabric.</p></details>
-    <details><summary>How do I get around Benin City?</summary><p>Your answer here.</p></details>
-    <details><summary>By when should I RSVP?</summary><p>Please RSVP by DATE.</p></details>
-    <details><summary>Who can I contact with a question?</summary><p>NAME on PHONE.</p></details>
+    <details><summary>What time should I arrive?</summary><p>Please arrive at least 15 minutes before the start time listed for each event.</p></details>
+    <details><summary>Can I bring a plus one?</summary><p>Your invitation lists who it is for. If you aren't sure, please ask us.</p></details>
+    <details><summary>How do I get my aso ebi?</summary><p>Contact Divine on 07887820424 by 31/12/2026 to order your fabric.</p></details>
+    <details><summary>How do I get around Benin City?</summary><p>There will be cars and tour guides available.</p></details>
+    <details><summary>By when should I RSVP?</summary><p>Please RSVP by 31/12/2026.</p></details>
+    <details><summary>Who can I contact with a question?</summary><p>Divine on 07887820424 or<br>Mark on 07450765931.</p></details>
   </section>
 
+  <section class="block" id="rsvp-section">
+  <h3>RSVP</h3><div class="rule"></div>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfOscY5yu_lWJTJh7q9zdXJW7ebxtAd4xHR1Nd8iGd9wdPVeg/viewform?embedded=true" width="100%" height="1500" style="border:0" title="RSVP form">Loading…</iframe>
+  <p class="note-small"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfOscY5yu_lWJTJh7q9zdXJW7ebxtAd4xHR1Nd8iGd9wdPVeg/viewform" target="_blank" rel="noopener">Having trouble? Open the form in a new tab</a></p>
+</section>
   <footer>Mark &amp; Divine&#8209;Favour</footer>
 </main>
 
@@ -395,7 +398,7 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
    ===================================================== */
 var EVENTS = {
   traditional1: { title:"Edo Traditional Wedding", date:"Thursday 24th June 2027", time:"12:00 PM",
-    place:"Divine's family home", address:"96 George Eremionkhale Avenue<br>Benin City, Edo State", note:"Please arrive 10 minutes early." },
+    place:"Divine's family home", address:"96 George Eremonkhale Avenue<br>Benin City, Edo State", note:"Please arrive 10 minutes early." },
   traditional2: { title:"Yoruba Traditional Wedding", date:"Saturday 26th June 2027", time:"8:00 AM",
     place:"Promise Arena Event Center", address:"55 Godwin Abbe Way<br>Oka, Benin City,<br>Edo State, Nigeria", note:"Aso ebi: see Dress Code below." },
   ceremony: { title:"Church Ceremony", date:"Saturday 26th June 2027", time:"12:00 PM",
@@ -408,18 +411,25 @@ var EVENTS = {
 
 // The key is what goes after ?g= in the link
 var GUESTS = {
-  all:         { greeting:"Together with our families<br>We would love to have you with us for every moment",
+    all:         { greeting:"Together with our families<br>We would love to have you with us for every moment",
+                 hotel:"vizit",
                  events:["traditional1","traditional2","ceremony","reception","evening"] },
+
   ceremony:    { greeting: "Together with our families<br>We would love to have you with us for every moment",
                  events:["ceremony","reception"] },
   evening:      { greeting: "Together with our families<br>We would love to have you with us for every moment",
                  events:["evening"] },
-  traditional:  { greeting: "Together with our families<br>We would love to have you with us for every moment",
+    traditional:  { greeting: "Together with our families<br>We would love to have you with us for every moment",
+                 hotel:"millennium",
                  events:["traditional1","traditional2","ceremony","reception"] }
 };
 
 var DEFAULT_GROUP = "all";
-var RSVP_URL = "#";   // paste your RSVP form link here, inside the quotes
+var HOTELS = {
+  vizit:      { name:"Vizit Hotel & Suites", address:"2 Namuna St, off Godwin Abbe Way, Benin City, Edo State", price:"£23-£45 or ₦43000-₦85000"},
+  millennium: { name:"Millennium Heights Hotel & Suites", address:"89 George Eremonkhale Ave,off Godwin Abbe Way,oka Benin City",}
+};
+var RSVP_URL = "#rsvp-section";   // paste your RSVP form link here, inside the quotes
 
 // Group 1: All events, including the after-party
 var FRIENDS = [
@@ -493,10 +503,24 @@ var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","sola"];
       if(e.note) add("p", "note", e.note);
       list.appendChild(div);
     });
-    var dateLine = document.getElementById("dateLine");
+        var dateLine = document.getElementById("dateLine");
     if(group.events.indexOf("traditional1") > -1){ dateLine.textContent = ""; }
     else { dateLine.innerHTML = sup("Saturday 26th June 2027"); }
-  }
+     var h = HOTELS[group.hotel];
+    var hotelBox = document.getElementById("hotels");
+    hotelBox.innerHTML = "";
+    if(h){
+      var q = encodeURIComponent(h.name + " " + h.address);
+      hotelBox.innerHTML =
+        '<div class="panel"><strong>' + h.name + '</strong><br>' + h.address + (h.price ? '<br>' + h.price : '') +
+        '<p class="note-small">To book, please contact us and we\'ll arrange it with our discounted rate.</p>' +
+        '<a class="btn" href="https://wa.me/447887820424" target="_blank" rel="noopener">WhatsApp Divine</a> ' +
+        '<a class="btn" href="https://wa.me/447450765931" target="_blank" rel="noopener">WhatsApp Mark</a>' +
+        '<iframe class="map" loading="lazy" title="Map of ' + h.name + '" src="https://www.google.com/maps?q=' + q + '&output=embed"></iframe>' +
+        '<a class="btn" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Get directions</a></div>';
+    }
+    document.getElementById("stay").style.display = h ? "" : "none";
+    document.getElementById("navStay").style.display = h ? "" : "none";}
 
   function tryOpen(){
     if(opened) return;
@@ -580,8 +604,22 @@ var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","sola"];
       p.addEventListener("animationend", function(){ p.remove(); live--; });
     }
     for(var i = 0; i < 8; i++) setTimeout(drop, i*250);
-    setInterval(function(){ if(!document.hidden) drop(); }, 600);
+function petalMode(){
+  var vh = window.innerHeight * 0.6;
+if(document.getElementById("details").getBoundingClientRect().top < vh) return "off";
+  if(document.getElementById("welcome").getBoundingClientRect().top < vh) return "slow";
+  return "full";
+}
+function petalLoop(){
+  var mode = petalMode();
+  if(mode === "off"){
+    document.querySelectorAll(".petal").forEach(function(p){ p.classList.add("gone"); });
+  } else if(!document.hidden){
+    drop();
   }
+  setTimeout(petalLoop, mode === "full" ? 600 : mode === "slow" ? 2500 : 400);
+}
+petalLoop();  }
 
   /* ---------- Music ---------- */
   var music = document.getElementById("bgMusic");
@@ -604,7 +642,15 @@ var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","sola"];
     if(musicOn){ music.pause(); musicOn = false; soundBtn.textContent = "♪ Music off"; }
     else { music.volume = .5; music.play(); musicOn = true; soundBtn.textContent = "♪ Music on"; }
   });
-
+var resumeMusic = false;
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){
+    if(musicOn){ music.pause(); resumeMusic = true; }
+  } else if(resumeMusic){
+    var r = music.play(); if(r && r.catch) r.catch(function(){});
+    resumeMusic = false;
+  }
+});
   /* ---------- Countdown ---------- */
   var WEDDING = new Date("2027-06-26T12:00:00+01:00").getTime();   // church ceremony, Nigeria time
   function tick(){
