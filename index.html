@@ -25,7 +25,7 @@ body{
   background:linear-gradient(var(--bg-top),var(--bg-bottom)) fixed;
   overflow-x:hidden;
 }
-
+body.pink{ --bg-top:#FFE1EE; --bg-bottom:#FFB3D1; }
 /* ---------- Landing ---------- */
 #landing{
   position:fixed; inset:0; z-index:10;
@@ -200,7 +200,7 @@ html{ scroll-padding-top:90px; }
   transition:background .3s,color .3s;
 }
 .btn:hover,.btn:focus-visible{ background:var(--ink); color:#fff; }
-
+button.btn{ background:none; font-family:inherit; cursor:pointer; margin:.4rem; }
 /* Sections and branch headings */
 section.block{ max-width:640px; margin:0 auto; padding:5rem 1.5rem; text-align:center; }
 section.block h3{
@@ -367,7 +367,19 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
   <section class="block" id="gifts">
     <h3>Gifts</h3><div class="rule"></div>
     <p>Your love and your presence are the greatest gifts we could ask for. If you would like to give something, we'd be so grateful for a contribution towards our honeymoon and the start of our new life together. Cash on the day or a bank transfer is warmly welcome, and there is no pressure at all.</p>
-    <p class="note-small">Details for bank transfers are available from us on request.</p>
+   <p class="note-small">Please choose how you'd like to send a gift:</p>
+    <div class="pay-choice">
+      <button class="btn" type="button" data-pay="gbp">Pounds (£)</button>
+      <button class="btn" type="button" data-pay="ngn">Naira (₦)</button>
+    </div>
+    <div class="panel" id="pay-gbp" hidden>
+      <strong>Pounds (£)</strong><br>
+      <a class="btn" href="https://paymentrequest.natwestpayit.com/reusable-links/4635538e-6ac7-4f18-921f-b8a953eee98a" target="_blank" rel="noopener">Send a gift by link</a>
+    </div>
+    <div class="panel" id="pay-ngn" hidden>
+      <strong>Naira (₦)</strong><br>
+      Divine Favour Otokhine<br>Zenith Bank<br>2419633787
+    </div>
   </section>
 
   <section class="block faq" id="faq">
@@ -422,7 +434,7 @@ var GUESTS = {
                  hotel:"millennium",
                  events:["traditional1","traditional2","ceremony","reception"] }
 };
-
+var PINK_GUESTS = ["jemina"];
 var DEFAULT_GROUP = "all";
 var HOTELS = {
   vizit:      { name:"Vizit Hotel & Suites", address:"2 Namuna St, off Godwin Abbe Way, Benin City, Edo State", price:"£23-£45 or ₦43000-₦85000"},
@@ -432,10 +444,10 @@ var RSVP_URL = "#rsvp-section";   // paste your RSVP form link here, inside the 
 
 // Group 1: All events, including the after-party
 var FRIENDS = [
-  "danai","ada","lizzie","chris","ashleigh","mark","divine",
-  "daniel","dolapo","emmanuel","melissa","tom",
-  "joel","bishara","favour","goodness","mabel","john","omolayo","claire","spencer",
-  "jemina","precious","phoebe","osahon","samuel","alex","beth"
+  "danai","ada","lizzie","chris","ashleigh","mark","divine","paul","aaron","sophie","peter","abby","david",
+  "daniel","dolapo","emmanuel","melissa","tom","blessing","eric","josh","kat","mick","pam","sylvia",
+  "joel","bishara","favour","goodness","mabel","john","omolayo","claire","spencer","tofunmi","iseoluwa","fopefoluwa","lucas","alex","gbemi","jubril",
+  "jemina","precious","phoebe","osahon","samuel","alex","beth","jane","joe","sarah","tomi","laura",
 ];
 var NICKNAMES = {
   "danai":"Dee",
@@ -453,6 +465,15 @@ var NICKNAMES = {
   "mark":"Groom",
   "kehinde":"Aunty Kehinde",
   "oluwaseun":"Aunty Seun",
+    "olusola":"Aunty Sola",
+  "olayinka":"Aunty Yinka",
+  "mobowale":"Uncle Mobo",
+   "joe":"Grandad",
+  "jane":"Grandma",
+"sarah":"auntie",
+"tunde":"Uncle Tunde",
+"aaron":"uncle",
+
 };
 function displayName(n){
   var key=n.trim().toLowerCase();
@@ -463,7 +484,7 @@ var CEREMONY_GUESTS = [];
 // Group 3: Evening party only
 var EVENING_GUESTS = [];
 // Group 4: Both traditional ceremonies, church and reception (no after-party)
-var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","sola"];
+var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","olusola","olayinka","mobowale","tunde"];
 
 /* =====================================================
    PAGE LOGIC
@@ -530,6 +551,7 @@ var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","sola"];
       input.focus(); return;
     }
     var guestName = key(names[0]);
+    if(PINK_GUESTS.indexOf(guestName) > -1){ document.body.classList.add("pink"); }
     var groupName = "ceremony";
     if(FRIENDS.indexOf(guestName) > -1){ groupName = "all"; }
     else if(CEREMONY_GUESTS.indexOf(guestName) > -1){ groupName = "ceremony"; }
@@ -689,6 +711,14 @@ document.addEventListener("visibilitychange", function(){
     a.addEventListener("click", function(){ nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false"); });
   });
 })();
+</script>
+<script>
+document.querySelectorAll("[data-pay]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#pay-gbp, #pay-ngn").forEach(function(p){ p.hidden = true; });
+    document.getElementById("pay-" + b.dataset.pay).hidden = false;
+  });
+});
 </script>
 </body>
 </html>
