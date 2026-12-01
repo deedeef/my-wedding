@@ -220,6 +220,8 @@ section.block h3::after{ transform:scaleX(-1); }
 .event h4{ font:400 2rem var(--script); color:var(--ink); }
 .event .when{ font-weight:600; color:var(--ink); }
 .event .note{ font-style:italic; opacity:.85; }
+.maplink{ color:inherit; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.maplink:hover{ color:var(--ink); }
 
 /* Countdown */
 .count{ display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; }
@@ -344,7 +346,7 @@ footer{ text-align:center; padding:3rem 1rem; font-style:italic; opacity:.7; }
 
   <section class="block" id="story">
     <h3>Our Love Story</h3><div class="rule"></div>
-    <p>Once upon a winter's night in 2025, Divine-Favour sent a message to Mark on SALT, and a story began.<br><br>United by a shared faith in Jesus Christ and a love of food (of course), they talked and talked, getting on like a house-on-fire and warming the winter months with messages so long that novels would blush.<br><br>In early January 2026, they met for their very first date. They were nervous at first, but before long it felt like coming home.<br><br>Between dates, these lovebirds messaged and video called each other religiously, and on January 31st they became a couple. As the months passed, they kept finding new ways to fall in love and to serve one another.Understanding came easily, their personalities complemented each other, and laughter was always at the heart of it all, with God shaping them together.<br><br>Then,on August 6th, Mark proposed (finally 🙄😊) and Divine said yes.<br><br>And so their happily ever after begins, and you, dear friends and family, are invited to celebrate their love under God.<br>Please pray for them and send them your very best wishes.</p>  </section>
+    <p>Once upon a winter's night in 2025, Divine-Favour sent a message to Mark on SALT, and a story began.<br><br>United by a shared faith in Jesus Christ and a love of food (of course), they talked and talked, getting on like a house-on-fire and warming the winter months with messages so long that novels would blush.<br><br>In early January 2026, they met for their very first date. They were nervous at first, but before long it felt like coming home.<br><br>Between dates, these lovebirds messaged and video called each other religiously, and on January 31st they became a couple. As the months passed, they kept finding new ways to fall in love and to serve one another. Understanding came easily, their personalities complemented each other, and laughter was always at the heart of it all, with God shaping them together.<br><br>Then, on August 6th, Mark proposed (finally 🙄😊) and Divine said yes.<br><br>And so their happily ever after begins, and you, dear friends and family, are invited to celebrate their love under God.<br>Please pray for them and send them your very best wishes.</p>  </section>
 
   <section class="block" id="details">
     <h3>Our Events</h3><div class="rule"></div>
@@ -516,10 +518,17 @@ var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","olusola","olayinka","mobowale",
       var e = EVENTS[id]; if(!e) return;
       var div = document.createElement("div"); div.className = "event";
       function add(tag, cls, text){ var el = document.createElement(tag); if(cls) el.className = cls; el.innerHTML = sup(text); div.appendChild(el); }
-      add("h4", "", e.title);
+            add("h4", "", e.title);
       add("p", "when", e.date + " at " + e.time);
       add("p", "", e.place);
-      add("p", "", e.address);
+      var mapQ = encodeURIComponent((e.map || (e.place + " " + e.address)).replace(/<br>/g, ", "));
+      var pa = document.createElement("p");
+      var a = document.createElement("a");
+      a.className = "maplink";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + mapQ;
+      a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = e.address;
+      pa.appendChild(a); div.appendChild(pa);
       if(e.note) add("p", "note", e.note);
       list.appendChild(div);
     });
