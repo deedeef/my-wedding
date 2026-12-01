@@ -446,10 +446,10 @@ var RSVP_URL = "#rsvp-section";   // paste your RSVP form link here, inside the 
 
 // Group 1: All events, including the after-party
 var FRIENDS = [
-  "danai","ada","lizzie","chris","ashleigh","mark","divine","paul","aaron","sophie","peter","abby","david",
-  "daniel","dolapo","emmanuel","melissa","tom","blessing","eric","josh","kat","mick","pam","sylvia",
-  "joel","bishara","favour","goodness","mabel","john","omolayo","claire","spencer","tofunmi","iseoluwa","fopefoluwa","lucas","alex","gbemi","jubril",
-  "jemina","precious","phoebe","osahon","samuel","alex","beth","jane","joe","sarah","tomi","laura",
+  "danai","ada","james","anita","lizzie","chris","ashleigh","mark","divine","paul","aaron","sophie","peter","abby","david",
+  "daniel","dolapo","emmanuel","melissa","tom","blessing","eric","josh t","kat","mick","pam","sylvia","tobi","testimony","josh s",
+  "joel","bishara","favour","goodness","mabel","claire","spencer","tofunmi","lucas","alex","gbemi","jubril","chiedza","isaac","ano","nomusa","susana","fayo","charles",
+  "jemina","precious","phoebe","osahon","samuel","alex","beth","jane","joe","sarah","tomi","laura","john a","victor","emmanuel","harley",
 ];
 var NICKNAMES = {
   "danai":"Dee",
@@ -472,29 +472,43 @@ var NICKNAMES = {
   "mobowale":"Uncle Mobo",
    "joe":"Grandad",
   "jane":"Grandma",
-"sarah":"auntie",
+"sarah":"Auntie",
 "tunde":"Uncle Tunde",
-"aaron":"uncle",
-
+"aaron":"Uncle",
+"tobi":"Egbon",
+"testimony":"Aburo",
+"kunle":"PK",
+"john a":"Egbon",
+  "rachel":"Mama Sho",
+  "victor":"Bestie",
+  "josh t":"Best Man",
 };
 function displayName(n){
-  var key=n.trim().toLowerCase();
-  return NICKNAMES[key] || n;
+  var clean = function(s){ return s.toLowerCase().replace(/[^\p{L}]/gu, ""); };
+  var w = n.trim().split(/\s+/);
+  var init = (w[1] && clean(w[1]).length === 1) ? clean(w[1]) : "";
+  if(init) return NICKNAMES[clean(w[0]) + " " + init] || w[0];
+  return NICKNAMES[n.trim().toLowerCase()] || n;
 }
 // Group 2: Church ceremony and reception
 var CEREMONY_GUESTS = [];
 // Group 3: Evening party only
 var EVENING_GUESTS = [];
 // Group 4: Both traditional ceremonies, church and reception (no after-party)
-var TRADITIONAL_GUESTS = ["kehinde","oluwaseun","olusola","olayinka","mobowale","tunde"];
+var TRADITIONAL_GUESTS = ["john","omolayo","kehinde","oluwaseun","olusola","olayinka","mobowale","tunde","iseoluwa","fopefoluwa","kunle","rachel","sharon","lucy","adriano","maria","jamie",];
 
 /* =====================================================
    PAGE LOGIC
    ===================================================== */
 (function(){
   function sup(t){ return t.replace(/(\d)(st|nd|rd|th)\b/g, "$1<sup>$2</sup>"); }
-  function key(n){ return n.trim().split(/\s+/)[0].toLowerCase().replace(/[^\p{L}]/gu, ""); }
-  function cap(n){ return n.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, function(m,a,b){ return a + b.toUpperCase(); }); }
+function key(n){
+  var clean = function(s){ return s.toLowerCase().replace(/[^\p{L}]/gu, ""); };
+  var w = n.trim().split(/\s+/);
+  var k = clean(w[0]);
+  if(w[1] && clean(w[1]).length === 1) k += " " + clean(w[1]);
+  return k;
+}  function cap(n){ return n.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, function(m,a,b){ return a + b.toUpperCase(); }); }
   function parseNames(s){ return s.split(/\s*(?:&|\+|,|\band\b)\s*/i).map(function(n){ return n.trim(); }).filter(Boolean); }
   function joinNames(a){ return a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " & " + a[a.length-1]; }
 
